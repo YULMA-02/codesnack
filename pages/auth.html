@@ -28,19 +28,37 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center space-x-2 pt-1">
-                        <input type="checkbox" id="show-login-password" onchange="togglePasswordVisibility('login-password', this.checked)" class="w-4 h-4 rounded text-emerald-500 focus:ring-emerald-400 border-slate-300 dark:border-slate-700 cursor-pointer">
-                        <label for="show-login-password" class="text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer select-none">비밀번호 표시</label>
-                    </div>
+                    ```html
+<div class="flex items-center justify-between pt-1">
+    <div class="flex items-center space-x-2">
+        <input type="checkbox"
+               id="show-login-password"
+               onchange="togglePasswordVisibility('login-password', this.checked)"
+               class="w-4 h-4 rounded text-emerald-500 focus:ring-emerald-400 border-slate-300 dark:border-slate-700 cursor-pointer">
+        <label for="show-login-password"
+               class="text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            비밀번호 표시
+        </label>
+    </div>
 
-                    <label for="login-remember-me" class="cs-remember-login">
-                        <input type="checkbox" id="login-remember-me" aria-describedby="remember-login-help">
-                        <span class="cs-remember-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
-                        <span class="cs-remember-content">
-                            <strong>자동 로그인 유지</strong>
-                            <small id="remember-login-help">선택하면 브라우저를 다시 열어도 로그인 상태가 유지돼요.</small>
-                        </span>
-                    </label>
+    <div class="flex items-center space-x-2">
+        <input type="checkbox"
+               id="login-remember-me"
+               aria-describedby="remember-login-help"
+               class="w-4 h-4 rounded text-emerald-500 focus:ring-emerald-400 border-slate-300 dark:border-slate-700 cursor-pointer">
+
+        <label for="login-remember-me"
+               class="text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            로그인 유지
+        </label>
+    </div>
+</div>
+
+<button type="submit"
+        class="w-full py-3 mt-2 dynamic-bg dynamic-hover-bg text-slate-900 font-extrabold rounded-xl text-sm shadow transition">
+    로그인하기
+</button>
+```
 
                     <button type="submit" class="w-full py-3 mt-2 dynamic-bg dynamic-hover-bg text-slate-900 font-extrabold rounded-xl text-sm shadow transition">
                         로그인하기
