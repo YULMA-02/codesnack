@@ -25,17 +25,22 @@
             // 기존: gemini-1.5-flash
 // 변경: gemini-2.5-flash
 // handleAiChatSubmit 및 fetchAIExplanation 내부
-const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=${apiKey}`;
+const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent";
 
             try {
                 const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: question }] }],
-                        systemInstruction: { parts: [{ text: systemInstructionText }] }
-                    })
-                });
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+    },
+    body: JSON.stringify({
+        contents: [{ parts: [{ text: question }] }],
+        systemInstruction: {
+            parts: [{ text: systemInstructionText }]
+        }
+    })
+});
 
                 const data = await response.json();
 
