@@ -5,7 +5,7 @@
             const question = input.value.trim();
             if (!question) return;
 
-            const apiKey = getGeminiApiKey();
+            const apiKey = "AQ.Ab8RN6JeDtze4KiHy6KNYWYT2j6LgfrJF9jGXxZrqB6eK1x5VA";
             if (!apiKey) {
                 showToast("상단의 Gemini API 키를 입력 후 저장해 주세요!", "error");
                 return;
