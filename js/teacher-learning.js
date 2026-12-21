@@ -61,7 +61,7 @@
     try {
       const [mSnap,snap] = await Promise.all([
         window.getDocs(col('learningMaterials')),
-        window.getDoc(doc('learningSettings', currentUser.role === 'teacher' ? currentUser.uid : currentUser.teacherCode || '__none__'))
+        window.getDoc(doc('learningSettings', currentUser.role === 'teacher' ? currentUser.classCode : currentUser.teacherCode || '__none__'))
       ]);
       materials = [];
       mSnap.forEach(d => materials.push({id:d.id,...d.data()}));
@@ -110,7 +110,7 @@
     if (currentUser?.role !== 'teacher') return;
     try {
       settings = {...settings, teacherId:currentUser.uid, classCode:currentUser.classCode, defaultVisibility:{...(settings.defaultVisibility||{}),[language]:isVisible}};
-      await window.setDoc(doc('learningSettings',currentUser.uid),settings,{merge:true});
+      await window.setDoc(doc('learningSettings',currentUser.classCode),settings,{merge:true});
       showToast(isVisible ? LANGS[language]+' 기본 강의를 공개했어요.' : LANGS[language]+' 기본 강의를 숨겼어요.','success');
     } catch(err) { showToast('설정 저장 실패: '+err.message,'error'); }
   };
