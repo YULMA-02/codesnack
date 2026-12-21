@@ -28,19 +28,26 @@
         <input type="checkbox" ${settings.defaultVisibility?.[key] !== false ? 'checked' : ''} onchange="setDefaultLessonVisibility('${key}',this.checked)">
       </label>`).join('');
     root.innerHTML = `
-      <div class="rounded-2xl border border-violet-300/60 bg-violet-50/70 dark:bg-violet-950/20 p-5 space-y-4">
+      <div class="rounded-2xl border border-violet-300/60 bg-violet-50/70 dark:bg-violet-950/20 p-4 md:p-5 space-y-3">
         <div><p class="text-xs font-bold tracking-widest text-violet-600">TEACHER LEARNING CONTROL</p><h2 class="text-lg font-extrabold text-slate-900 dark:text-white">학습 콘텐츠 관리</h2><p class="text-sm text-slate-600 dark:text-slate-300">연동된 학생에게 보여줄 기본 강의와 추가 학습자료를 관리합니다.</p></div>
-        <div><h3 class="font-bold text-sm mb-2">기본 강의 공개 설정</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${toggles}</div></div>
-        <form onsubmit="createTeacherMaterial(event)" class="space-y-2 border-t border-violet-200 dark:border-violet-900 pt-4">
-          <h3 class="font-bold text-sm">새 학습자료 추가</h3>
-          <input id="teacherMaterialTitle" required maxlength="100" placeholder="자료 제목" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm">
-          <select id="teacherMaterialLanguage" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm"><option value="python">Python</option><option value="javascript">JavaScript</option><option value="cpp">C++</option><option value="java">Java</option><option value="csharp">C#</option></select>
-          <textarea id="teacherMaterialBody" required maxlength="5000" rows="4" placeholder="학습 설명을 입력하세요." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm"></textarea>
-          <textarea id="teacherMaterialCode" maxlength="10000" rows="5" placeholder="예제 코드 (선택)" spellcheck="false" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-950 text-emerald-300 p-3 text-sm font-mono"></textarea>
-          <label class="flex items-center gap-2 text-sm"><input id="teacherMaterialPublished" type="checkbox" checked> 저장 후 학생에게 공개</label>
-          <button class="rounded-lg bg-violet-600 px-4 py-2.5 text-white text-sm font-bold" type="submit">학습자료 등록</button>
-        </form>
-        <div><h3 class="font-bold text-sm mb-2">내가 등록한 학습자료</h3><div id="teacherMaterialList" class="space-y-2"></div></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
+          <section class="min-w-0 rounded-xl border border-violet-200/80 dark:border-violet-900 bg-white/50 dark:bg-slate-900/30 p-3">
+            <h3 class="font-bold text-sm mb-2">기본 강의 공개 설정</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">${toggles}</div>
+          </section>
+          <form onsubmit="createTeacherMaterial(event)" class="min-w-0 space-y-2 rounded-xl border border-violet-200/80 dark:border-violet-900 bg-white/50 dark:bg-slate-900/30 p-3">
+            <h3 class="font-bold text-sm">새 학습자료 추가</h3>
+            <input id="teacherMaterialTitle" required maxlength="100" placeholder="자료 제목" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 text-sm">
+            <select id="teacherMaterialLanguage" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 text-sm"><option value="python">Python</option><option value="javascript">JavaScript</option><option value="cpp">C++</option><option value="java">Java</option><option value="csharp">C#</option></select>
+            <textarea id="teacherMaterialBody" required maxlength="5000" rows="3" placeholder="학습 설명을 입력하세요." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 text-sm"></textarea>
+            <textarea id="teacherMaterialCode" maxlength="10000" rows="4" placeholder="예제 코드 (선택)" spellcheck="false" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-950 text-emerald-300 p-3 text-sm font-mono"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="flex items-center gap-2 text-sm"><input id="teacherMaterialPublished" type="checkbox" checked> 저장 후 학생에게 공개</label>
+              <button class="rounded-lg bg-violet-600 px-4 py-2 text-white text-sm font-bold" type="submit">학습자료 등록</button>
+            </div>
+          </form>
+        </div>
+        <div class="border-t border-violet-200 dark:border-violet-900 pt-3"><h3 class="font-bold text-sm mb-2">내가 등록한 학습자료</h3><div id="teacherMaterialList" class="space-y-2"></div></div>
       </div>`;
     renderTeacherMaterialList();
   }
