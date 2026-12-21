@@ -16,3 +16,11 @@
 @media(max-width:1279px){.tld-layout{grid-template-columns:250px minmax(0,800px)}.tld-toc{display:none}}
 @media(max-width:1023px){.tld-layout{display:block}.tld-sidebar{position:fixed;z-index:50;top:132px;bottom:0;left:0;width:250px;height:auto;transform:translateX(-105%);transition:transform .2s;box-shadow:12px 0 30px #0001}.tld-shell.menu-open .tld-sidebar{transform:translateX(0)}.tld-mobile-menu{display:block}.tld-content{max-width:850px;margin:auto}.tld-header{top:72px}}
 @media(max-width:620px){.tld-header{padding:0 12px;gap:10px}.tld-brand b{font-size:14px}.tld-version{display:none}.tld-search{margin:0}.tld-search kbd{display:none}.tld-content{padding:20px 15px 45px}.tld-intro{align-items:start;flex-direction:column;gap:7px}.tld-quick-grid{grid-template-columns:1fr}.tld-form-grid,.tld-settings-grid{grid-template-columns:1fr}.tld-section-head{align-items:start;flex-direction:column}}
+
+/* Full-viewport teacher mode */
+body:has(#view-tutorial.teacher-learning-active:not(.hidden)) .cs-header,body:has(#view-tutorial.teacher-learning-active:not(.hidden)) #langRibbon{display:none!important}
+body:has(#view-tutorial.teacher-learning-active:not(.hidden)) main.cs-main{max-width:none;width:100%;padding:0;margin:0;flex:1}
+body:has(#view-tutorial.teacher-learning-active:not(.hidden)) #view-tutorial{margin:0;padding:0}
+#teacherLearningPanel.tld-shell{min-height:100dvh;border:0;border-radius:0}
+.tld-header{top:0}.tld-layout{min-height:calc(100dvh - 60px)}.tld-sidebar{top:60px;height:calc(100dvh - 60px)}.tld-toc{top:60px}
+@media(max-width:1023px){.tld-sidebar{top:60px}.tld-header{top:0}}
