@@ -2,6 +2,7 @@
 <section id="view-tutorial" class="hidden">
           <div id="tutorialHeroHeading" class="cs-page-heading cs-dismissible-heading">
             <button type="button" class="cs-heading-close" onclick="dismissTutorialHeading()" aria-label="학습하기 소개 문구 닫기"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <label class="cs-heading-never-show"><input id="tutorialNeverShow" type="checkbox" onchange="setTutorialNeverShow(this.checked)"><span>다시 표시하지 않기</span></label>
             <div>
               <p class="cs-eyebrow"><span class="cs-bullet"></span> CODE SCHOOL <span class="cs-eyebrow-slash">/</span> 01 — START HERE</p>
               <h1>읽고 끝내지 말고,<br><em>직접 코딩하세요.</em></h1>

@@ -4,7 +4,7 @@
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
     // 2. 데이터베이스 모듈 가져오기
     // 2. 데이터베이스 모듈 가져오기 (🔥 deleteDoc, updateDoc 추가)
-    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, deleteDoc, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, deleteDoc, updateDoc, query, where, runTransaction } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyA_4sG7FFzsl8GThHHAxBmJg1WOoRvol88",
@@ -31,6 +31,8 @@
     window.getDocs = getDocs;
     window.deleteDoc = deleteDoc; // 🔥 퀴즈 삭제용 함수 등록
     window.updateDoc = updateDoc; // 🔥 퀴즈 수정용 함수 등록
+    window.query = query;
+    window.where = where;
     window.runTransaction = runTransaction;
     
     // 🔥 이 세 줄이 가장 중요합니다! 회원가입/로그인/로그아웃/상태감지 함수를 등록합니다.

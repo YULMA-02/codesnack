@@ -304,6 +304,7 @@
                 }, { merge: true });
                 showToast(`선생님 코드(${newCode}) 연동이 완료되었습니다! 🎉`, "success");
                 renderRoleDashboard();
+                window.refreshTeacherLearning?.();
             } catch (err) {
                 showToast("코드 연동 실패: " + err.message, "error");
             }

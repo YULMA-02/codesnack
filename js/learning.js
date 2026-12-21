@@ -87,6 +87,11 @@ function getGeminiApiKey() {
 
         /* 튜토리얼 관련 기능 (W3Schools 스타일) */
         function loadTutorials() {
+            if (currentUser?.role === 'student' && window.codesnackTeacherDefaultHidden) {
+                const sidebarList = document.getElementById('tutorialSidebarMenuList');
+                if (sidebarList) sidebarList.innerHTML = '';
+                return;
+            }
             const list = tutorialData[currentLang] || tutorialData['python'];
             const sidebarList = document.getElementById('tutorialSidebarMenuList');
             const langNames = { python: 'Python', javascript: 'JavaScript', cpp: 'C++', java: 'Java', csharp: 'C#' };
@@ -182,6 +187,7 @@ function getGeminiApiKey() {
             }
         }
         function renderCurrentTutorial() {
+            if (currentUser?.role === 'student' && window.codesnackTeacherDefaultHidden) return;
             const list = tutorialData[currentLang] || tutorialData['python'];
             const item = list[currentTutorialIndex] || list[0];
             const langNames = { python: 'Python', javascript: 'JavaScript', cpp: 'C++', java: 'Java', csharp: 'C#' };

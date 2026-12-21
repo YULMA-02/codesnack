@@ -1255,3 +1255,27 @@ html.dark #view-mypage .mp-stat-icon.quiz{background:#234944}
 .cs-modular-loading{padding:48px 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);font-size:15px;line-height:1.8;color:var(--muted)}
 .cs-modular-loading strong{color:var(--ink)}
 .cs-modular-loading code{padding:3px 6px;border-radius:6px;background:var(--surface-alt);color:var(--accent)}
+
+
+/* Tutorial intro visibility preference */
+#tutorialHeroHeading.is-user-dismissed{display:none!important}
+#tutorialHeroHeading .cs-heading-never-show{
+  position:absolute;right:24px;bottom:20px;z-index:4;
+  display:inline-flex;align-items:center;gap:9px;
+  min-height:38px;padding:9px 14px;
+  border:1px solid rgba(55,65,110,.28);border-radius:10px;
+  background:rgba(255,255,255,.88);color:#252943;
+  box-shadow:0 3px 12px rgba(30,35,70,.10);
+  font-size:12px;font-weight:750;cursor:pointer;
+}
+#tutorialHeroHeading .cs-heading-never-show input{
+  width:17px;height:17px;margin:0;accent-color:#6845df;cursor:pointer;
+}
+#tutorialHeroHeading .cs-heading-never-show:hover{background:#fff;border-color:#6845df}
+html.dark #tutorialHeroHeading .cs-heading-never-show{
+  background:rgba(27,31,54,.94);border-color:rgba(210,215,255,.25);color:#f3f4ff;
+}
+@media(max-width:640px){
+  #tutorialHeroHeading .cs-heading-never-show{right:14px;bottom:13px;min-height:36px;padding:8px 11px;font-size:11px}
+  #tutorialHeroHeading{padding-bottom:66px}
+}
