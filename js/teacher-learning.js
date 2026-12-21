@@ -132,17 +132,8 @@
     if(window.renderStudentDocs){
       window.renderStudentDocs(root,{LANGS,esc,courses,materials,progressByCourse,currentUser});
     }else{
-      // UI 모듈이 브라우저에서 로드되지 않은 경우에도 학생 화면이 텍스트만 남지 않도록 기본 치트시트를 렌더링합니다.
-      const fallbackRules=[
-        ['01','행동 버튼은 한 가지 강조색으로','다중 컬러 버튼','단일 액센트 버튼','주요 행동만 강조하고 나머지는 중립색으로 둡니다.'],
-        ['02','오류는 색상과 문구를 함께','색으로만 표시된 오류','아이콘과 설명을 함께 표시','상태와 해결 방법을 짧은 문장으로 안내합니다.'],
-        ['03','위험 색상은 의미를 일관되게','의미가 뒤섞인 상태 색상','위험·성공 의미를 고정','위험은 빨강, 성공은 초록처럼 의미를 유지합니다.'],
-        ['04','본문과 보조 텍스트의 대비 확보','낮은 대비 텍스트','읽기 쉬운 대비','본문과 보조 정보 모두 읽기 쉬운 대비를 유지합니다.'],
-        ['05','배경은 절제하고 내용에 집중','과포화 배경','은은한 틴트와 강조','은은한 배경 위에 핵심 정보만 강조합니다.'],
-        ['06','링크는 링크처럼 보이게','구분되지 않는 링크','색상과 밑줄이 있는 링크','색상과 밑줄로 링크임을 분명히 보여 줍니다.']
-      ];
       root.className='tld-student-shell';
-      root.innerHTML='<header class="dnd-header"><span class="dnd-kicker">CODESNACK / UI DESIGN CHEATSHEET</span><h1>좋은 UI를 만드는<br>DO / DON\'T 가이드</h1><p>더 명확하고 일관된 화면을 만들기 위한 여섯 가지 기본 규칙입니다.</p></header><div class="dnd-grid">'+fallbackRules.map(r=>'<article class="dnd-card"><div class="dnd-card-title"><span>'+r[0]+'</span><h2>'+r[1]+'</h2></div><div class="dnd-compare"><section class="dnd-example dnd-dont"><div class="dnd-example-label"><b>×</b> DON\'T</div><div class="dnd-low-contrast">'+esc(r[2])+'</div><p>피해야 할 UI 표현입니다.</p></section><section class="dnd-example dnd-do"><div class="dnd-example-label"><b>✓</b> DO</div><div class="dnd-high-contrast">'+esc(r[3])+'</div><p>'+esc(r[4])+'</p></section></div><footer class="dnd-caption"><span>'+esc(r[1])+'</span></footer></article>').join('')+'</div><section class="dnd-learning"><div class="dnd-section-head"><span class="dnd-kicker">YOUR CLASSROOM</span><h2>선생님이 공개한 강의</h2></div>'+(courses.some(c=>c.classCode===currentUser.teacherCode&&c.published===true)?courses.filter(c=>c.classCode===currentUser.teacherCode&&c.published===true).map(c=>'<article class="dnd-course"><h3>'+esc(c.title)+'</h3><p>'+esc(c.description||'선생님이 등록한 학습 과정입니다.')+'</p></article>').join(''):'<p class="dnd-empty">아직 공개된 강의가 없습니다.</p>')+'</section>';
+      root.innerHTML='<section class="dnd-learning"><div class="dnd-section-head"><h2>선생님이 공개한 강의</h2></div><p class="dnd-empty">학습 화면을 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p></section>';
     }
     document.querySelectorAll('.lang-btn').forEach(btn=>{btn.disabled=false;btn.classList.remove('opacity-40');btn.title='';});
   }
