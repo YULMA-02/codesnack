@@ -21,7 +21,6 @@
 
   function renderTeacher(){
     const root=panel();if(!root||currentUser?.role!=='teacher')return;
-    if(window.renderTeacherDocs){window.renderTeacherDocs(root,{LANGS,esc,settings,courses,teacherProgressRows,currentUser,langOptions});return;}
     const toggles=Object.entries(LANGS).map(([k,v])=>'<label class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm"><span>'+v+' 기본 강의</span><input type="checkbox" '+(settings.defaultVisibility?.[k]!==false?'checked':'')+' onchange="setDefaultLessonVisibility(\''+k+'\',this.checked)"></label>').join('');
     const own=courses.filter(c=>c.teacherId===currentUser.uid);
     root.innerHTML=`
@@ -184,7 +183,7 @@
   window.deleteTeacherMaterial=async id=>{const m=materials.find(x=>x.id===id);if(currentUser?.role!=='teacher'||!m||m.teacherId!==currentUser.uid||!confirm('학습자료를 삭제할까요?'))return;try{await window.deleteDoc(doc('learningMaterials',id));materials=materials.filter(x=>x.id!==id);renderTeacherMaterialList();}catch(e){showToast('삭제 실패: '+e.message,'error');}};
   window.openTeacherMaterialCode=id=>{const m=materials.find(x=>x.id===id);if(m?.code){openStudioSnippet('teacher_lesson.'+studioLanguageExtension(m.language),m.code);switchTab('vscode');}};
   window.refreshTeacherLearning=()=>{
-    ensurePanel();document.getElementById('view-tutorial')?.classList.toggle('teacher-learning-active',currentUser?.role==='teacher');if(!currentUser||!['teacher','student'].includes(currentUser.role)){const root=panel();if(root)root.innerHTML='';document.querySelectorAll('.lang-btn').forEach(b=>{b.disabled=false;b.classList.remove('opacity-40');b.title='';});requestNo++;return;}load();
+    ensurePanel();document.getElementById('view-tutorial')?.classList.remove('teacher-learning-active');if(!currentUser||!['teacher','student'].includes(currentUser.role)){const root=panel();if(root)root.innerHTML='';document.querySelectorAll('.lang-btn').forEach(b=>{b.disabled=false;b.classList.remove('opacity-40');b.title='';});requestNo++;return;}load();
   };
   document.addEventListener('codesnack:ready',()=>window.refreshTeacherLearning());
 })();
