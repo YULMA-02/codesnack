@@ -172,3 +172,22 @@
 @media(max-width:1279px){#teacherLearningPanel.tld-shell .tld-layout{grid-template-columns:238px minmax(0,680px)}}
 @media(max-width:1023px){#teacherLearningPanel.tld-shell .tld-content{max-width:680px;padding:22px 22px 48px}}
 @media(max-width:620px){#teacherLearningPanel.tld-shell .tld-content{padding:18px 14px 40px}#teacherLearningPanel.tld-shell .tld-form-grid{grid-template-columns:1fr}#teacherLearningPanel.tld-shell .tld-form{padding:12px}#teacherLearningPanel.tld-shell .tld-quick-grid{margin-bottom:18px}}
+
+/* Teacher form fields: reduce the empty space INSIDE text inputs and textareas. */
+#teacherLearningPanel.tld-shell .tld-form{padding:10px 12px;gap:8px}
+#teacherLearningPanel.tld-shell .tld-form label{gap:3px;line-height:1.4}
+#teacherLearningPanel.tld-shell .tld-form input:not([type=checkbox]),
+#teacherLearningPanel.tld-shell .tld-form select{height:34px;padding:5px 8px;line-height:1.35}
+#teacherLearningPanel.tld-shell .tld-form textarea{padding:6px 8px;line-height:1.45;min-height:0}
+#teacherLearningPanel.tld-shell #courseDescription{height:58px}
+#teacherLearningPanel.tld-shell #courseLessonBody{height:94px}
+#teacherLearningPanel.tld-shell #courseLessonCode{height:108px}
+#teacherLearningPanel.tld-shell #addLessonBody{height:76px}
+#teacherLearningPanel.tld-shell #addLessonCode{height:90px}
+#teacherLearningPanel.tld-shell .tld-form-divider{padding-top:9px;gap:8px}
+#teacherLearningPanel.tld-shell .tld-primary-button,
+#teacherLearningPanel.tld-shell .tld-secondary-button{padding:7px 10px}
+@media(max-width:620px){
+  #teacherLearningPanel.tld-shell .tld-form{padding:9px}
+  #teacherLearningPanel.tld-shell .tld-form textarea{max-width:100%}
+}
