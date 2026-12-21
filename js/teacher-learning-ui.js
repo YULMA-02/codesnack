@@ -23,6 +23,9 @@
       '<aside class="tld-toc"><b>이 페이지에서</b><a href="#tld-overview">학습 개요</a><a href="#tld-courses">내 강의</a><a href="#tld-create">강의 제작</a><a href="#tld-visibility">기본 강의 설정</a><a href="#tld-progress">학생 학습 현황</a><a href="#tld-materials">기존 학습자료</a></aside></div>';
     const search=document.getElementById('tldCourseSearch');
     search?.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();root.querySelectorAll('[data-course-search]').forEach(card=>card.hidden=!card.dataset.courseSearch.toLocaleLowerCase().includes(q));});
+    window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search?.focus();}});
+    const sections=[...root.querySelectorAll('.tld-section,.tld-intro')];
+    if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(!visible)return;const id='#'+visible.target.id;root.querySelectorAll('.tld-toc a,.tld-nav a').forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')===id));},{rootMargin:'-18% 0px -68% 0px'});sections.forEach(s=>observer.observe(s));}
     root.querySelectorAll('.tld-nav a,.tld-toc a').forEach(a=>a.addEventListener('click',()=>{root.classList.remove('menu-open');root.querySelectorAll('.tld-nav a').forEach(n=>n.classList.toggle('is-active',n.getAttribute('href')===a.getAttribute('href')));}));
     renderTeacherMaterialList();
   };
