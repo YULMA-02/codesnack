@@ -6,7 +6,7 @@
   const db=()=>window.firebaseDb;
   const col=n=>window.collection(db(),n);
   const doc=(n,id)=>window.doc(db(),n,id);
-  let materials=[],settings={},courses=[],progressByCourse={};
+  let materials=[],settings={},courses=[],progressByCourse={},teacherProgressRows=[];
   let requestNo=0;
 
   function ensurePanel(){
@@ -52,6 +52,11 @@
               <div class="flex flex-wrap gap-2"><button type="button" onclick="toggleTeacherCourse('${c.id}',${!c.published})" class="rounded-lg border px-3 py-2 text-xs">${c.published?'비공개로 전환':'학생에게 공개'}</button><button type="button" onclick="deleteTeacherCourse('${c.id}')" class="rounded-lg border border-rose-300 text-rose-600 px-3 py-2 text-xs">과정 삭제</button></div>
             </article>`).join(''):'<p class="text-sm text-slate-500">아직 만든 강의 과정이 없습니다.</p>'}</div>
         </section>
+        <section class="rounded-xl border border-violet-200 dark:border-violet-900 bg-white/60 dark:bg-slate-900/40 p-3 space-y-2">
+          <h3 class="font-bold text-sm">학생 학습 현황</h3>
+          <p class="text-xs text-slate-500">학습을 시작해 진도 기록을 저장한 학생 기준입니다.</p>
+          <div class="space-y-2">${own.length?own.map(c=>{const rows=teacherProgressRows.filter(p=>p.courseId===c.id);const total=(c.lessons||[]).length;const avg=rows.length&&total?Math.round(rows.reduce((sum,p)=>sum+Math.min((p.completedLessonIds||[]).length,total),0)/(rows.length*total)*100):0;return '<div class="rounded-lg border border-slate-200 dark:border-slate-700 p-3"><div class="flex justify-between gap-2"><b class="text-sm">'+esc(c.title)+'</b><span class="text-xs text-slate-500">'+rows.length+'명 기록</span></div><div class="mt-2 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-violet-500 rounded-full" style="width:'+avg+'%"></div></div><p class="text-xs text-slate-500 mt-1">기록이 있는 학생의 평균 완료율 '+avg+'%</p></div>';}).join(''):'<p class="text-sm text-slate-500">강의를 만든 뒤 학생이 학습을 시작하면 현황이 표시됩니다.</p>'}</div>
+        </section>
         <form onsubmit="addTeacherCourseLesson(event)" class="rounded-xl border border-violet-200 dark:border-violet-900 bg-white/60 dark:bg-slate-900/40 p-3 space-y-2">
           <h3 class="font-bold text-sm">기존 과정에 단원 추가</h3>
           <select id="addLessonCourse" class="${field}" required><option value="">강의 과정을 선택하세요</option>${own.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.title)+'</option>').join('')}</select>
@@ -86,7 +91,7 @@
       materials=[];mSnap?.forEach(d=>materials.push({id:d.id,...d.data()}));
       settings=sSnap?.exists()?sSnap.data():{};
       courses=[];cSnap?.forEach(d=>courses.push({id:d.id,...d.data()}));
-      progressByCourse={};pSnap?.forEach(d=>{const x=d.data();if(currentUser.role==='student')progressByCourse[x.courseId]=x;});
+      progressByCourse={};teacherProgressRows=[];pSnap?.forEach(d=>{const x=d.data();if(currentUser.role==='student')progressByCourse[x.courseId]=x;else teacherProgressRows.push(x);});
       if(currentUser.role==='teacher')renderTeacher();else renderStudent();
     }catch(err){
       console.error('학습 교실 로드 오류:',err);
