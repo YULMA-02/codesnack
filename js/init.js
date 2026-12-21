@@ -27,12 +27,14 @@
                         loadLearningProgress(currentUser);
                     }
                     updateUIForAuth();
+                    window.refreshTeacherLearning?.();
                 } else {
                     currentUser = null;
                     xp = 0;
                     solvedQuizzesCount = 0;
                     loadLearningProgress();
                     updateUIForAuth();
+                    window.refreshTeacherLearning?.();
                 }
             });
             };
