@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const pageFiles = ["home.html", "learning-path.html", "tutorial.html", "quiz.html", "ai-tutor.html", "studio.html", "examples.html", "auth.html", "mypage.html"];
-  const scriptFiles = ["data.js", "learning.js", "quiz-creator.js", "ai-tutor.js", "quiz.js", "execution.js", "navigation.js", "account.js", "studio.js", "init.js"];
+  const scriptFiles = ["data.js", "learning.js", "teacher-learning.js", "quiz-creator.js", "ai-tutor.js", "quiz.js", "execution.js", "navigation.js", "account.js", "studio.js", "init.js"];
   const main = document.querySelector('main.cs-main');
   const loading = document.getElementById('cs-loading');
   const allowedTabs = new Set(['home','tutorial','quiz','ai-chat','vscode','templates','auth','mypage','path']);
