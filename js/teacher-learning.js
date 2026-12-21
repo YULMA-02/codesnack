@@ -31,7 +31,7 @@
           <form onsubmit="createTeacherCourse(event)" class="rounded-xl border border-violet-200 dark:border-violet-900 bg-white/60 dark:bg-slate-900/40 p-3 space-y-2">
             <h3 class="font-bold text-sm">새 강의 과정 만들기</h3>
             <select id="courseSourceType" class="${field}" onchange="updateCourseTypeFields()"><option value="builtin">기존 기본 강의 확장</option><option value="custom">독립 강의 새로 제작</option></select>
-            <div id="courseBuiltinFields"><label class="text-xs font-semibold">확장할 기본 강의</label><select id="courseBaseLanguage" class="${field}">${langOptions()}</select></div>
+            <div id="courseBuiltinFields"><label class="text-xs font-semibold">확장할 기본 강의</label><select id="courseBaseLanguage" class="${field}">${langOptions()}</select></div><div id="courseCustomFields" class="hidden"><label class="text-xs font-semibold">강의 프로그래밍 언어</label><select id="courseCustomLanguage" class="${field}">${langOptions()}</select></div>
             <input id="courseTitle" class="${field}" maxlength="100" placeholder="강의 과정 이름 (예: Python 실전 프로젝트)" required>
             <textarea id="courseDescription" class="${field}" rows="2" maxlength="1000" placeholder="이 과정에서 배우게 될 내용을 소개하세요."></textarea>
             <div class="border-t border-slate-200 dark:border-slate-700 pt-2 space-y-2"><p class="text-xs font-bold text-violet-600">첫 번째 학습 단원</p>
@@ -117,7 +117,7 @@
     if(visible[currentLang]===false){const first=Object.keys(LANGS).find(k=>visible[k]!==false);if(first&&typeof setLanguage==='function')setLanguage(first);}
   }
 
-  window.updateCourseTypeFields=()=>{const type=document.getElementById('courseSourceType')?.value;const box=document.getElementById('courseBuiltinFields');if(box)box.classList.toggle('hidden',type!=='builtin');const title=document.getElementById('courseTitle');if(title&&type==='builtin'&&!title.value)title.value=(LANGS[document.getElementById('courseBaseLanguage')?.value]||'기본')+' 심화 학습';};
+  window.updateCourseTypeFields=()=>{const type=document.getElementById('courseSourceType')?.value;const box=document.getElementById('courseBuiltinFields');if(box)box.classList.toggle('hidden',type!=='builtin');const custom=document.getElementById('courseCustomFields');if(custom)custom.classList.toggle('hidden',type!=='custom');const title=document.getElementById('courseTitle');if(title&&type==='builtin'&&!title.value)title.value=(LANGS[document.getElementById('courseBaseLanguage')?.value]||'기본')+' 심화 학습';};
   window.setDefaultLessonVisibility=async(language,isVisible)=>{
     if(currentUser?.role!=='teacher'||!currentUser.classCode)return;
     try{settings={...settings,teacherId:currentUser.uid,classCode:currentUser.classCode,defaultVisibility:{...(settings.defaultVisibility||{}),[language]:isVisible}};await window.setDoc(doc('learningSettings',currentUser.classCode),settings,{merge:true});showToast(isVisible?LANGS[language]+' 기본 강의를 공개했어요.':LANGS[language]+' 기본 강의를 숨겼어요.','success');}
@@ -125,7 +125,7 @@
   };
   window.createTeacherCourse=async e=>{
     e.preventDefault();if(currentUser?.role!=='teacher'||!currentUser.classCode)return;
-    const type=document.getElementById('courseSourceType').value,baseLanguage=document.getElementById('courseBaseLanguage').value;
+    const type=document.getElementById('courseSourceType').value,baseLanguage=type==='builtin'?document.getElementById('courseBaseLanguage').value:document.getElementById('courseCustomLanguage').value;
     const title=document.getElementById('courseTitle').value.trim(),description=document.getElementById('courseDescription').value.trim();
     const lessonTitle=document.getElementById('courseLessonTitle').value.trim(),body=document.getElementById('courseLessonBody').value.trim(),code=document.getElementById('courseLessonCode').value;
     if(!title||!lessonTitle||!body)return;
