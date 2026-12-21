@@ -188,7 +188,7 @@
   window.deleteTeacherMaterial=async id=>{const m=materials.find(x=>x.id===id);if(currentUser?.role!=='teacher'||!m||m.teacherId!==currentUser.uid||!confirm('학습자료를 삭제할까요?'))return;try{await window.deleteDoc(doc('learningMaterials',id));materials=materials.filter(x=>x.id!==id);renderTeacherMaterialList();}catch(e){showToast('삭제 실패: '+e.message,'error');}};
   window.openTeacherMaterialCode=id=>{const m=materials.find(x=>x.id===id);if(m?.code){openStudioSnippet('teacher_lesson.'+studioLanguageExtension(m.language),m.code);switchTab('vscode');}};
   window.refreshTeacherLearning=()=>{
-    ensurePanel();if(!currentUser||!['teacher','student'].includes(currentUser.role)){const root=panel();if(root)root.innerHTML='';document.querySelectorAll('.lang-btn').forEach(b=>{b.disabled=false;b.classList.remove('opacity-40');b.title='';});requestNo++;return;}load();
+    ensurePanel();document.getElementById('view-tutorial')?.classList.toggle('teacher-learning-active',currentUser?.role==='teacher');if(!currentUser||!['teacher','student'].includes(currentUser.role)){const root=panel();if(root)root.innerHTML='';document.querySelectorAll('.lang-btn').forEach(b=>{b.disabled=false;b.classList.remove('opacity-40');b.title='';});requestNo++;return;}load();
   };
   document.addEventListener('codesnack:ready',()=>window.refreshTeacherLearning());
 })();
