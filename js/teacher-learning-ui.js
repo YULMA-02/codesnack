@@ -29,4 +29,19 @@
     root.querySelectorAll('.tld-nav a,.tld-toc a').forEach(a=>a.addEventListener('click',()=>{root.classList.remove('menu-open');root.querySelectorAll('.tld-nav a').forEach(n=>n.classList.toggle('is-active',n.getAttribute('href')===a.getAttribute('href')));}));
     window.renderTeacherMaterialList?.();
   };
+
+  window.renderStudentDocs = function(root, ctx) {
+    const {LANGS,esc,courses,materials,progressByCourse,currentUser}=ctx;
+    const ownCourses=courses.filter(c=>c.classCode===currentUser.teacherCode&&c.published===true);
+    const ownMaterials=materials.filter(m=>m.classCode===currentUser.teacherCode&&m.published===true);
+    root.className='tld-student-shell';
+    root.innerHTML='<header class="tsd-head"><div><span class="tsd-kicker">CODESNACK / CLASSROOM</span><h1>선생님 학습 자료</h1><p>선생님이 준비한 개념과 실습을 차근차근 학습해 보세요.</p></div><span class="tsd-count">'+ownCourses.length+'개 강의</span></header>'+
+      (ownCourses.length?ownCourses.map((c,ci)=>{
+        const lessons=c.lessons||[],done=new Set(progressByCourse[c.id]?.completedLessonIds||[]),complete=lessons.filter(l=>done.has(l.id)).length,pct=lessons.length?Math.round(complete/lessons.length*100):0;
+        return '<section class="tsd-course"><div class="tsd-course-head"><div><span class="tsd-kicker">'+(c.sourceType==='builtin'?'기본 강의 확장 · '+esc(LANGS[c.baseLanguage]||''):'독립 강의')+'　/　'+String(ci+1).padStart(2,'0')+'</span><h2>'+esc(c.title)+'</h2><p>'+esc(c.description||'선생님이 등록한 학습 과정입니다.')+'</p></div><strong>'+pct+'%</strong></div><div class="tsd-progress"><i style="width:'+pct+'%"></i></div>'+
+        (lessons.length?'<div class="tsd-lesson-grid">'+lessons.map((l,i)=>'<article class="tsd-lesson"><div class="tsd-lesson-top"><span>'+String(i+1).padStart(2,'0')+' / LESSON</span><span class="'+(done.has(l.id)?'tsd-done':'')+'">'+(done.has(l.id)?'✓ 학습 완료':'학습 전')+'</span></div><h3>'+esc(l.title)+'</h3><div class="tsd-compare"><section class="tsd-explain"><span class="tsd-label">핵심 개념</span><p>'+esc(l.body||'선생님이 등록한 설명이 없습니다.')+'</p></section><section class="tsd-example"><span class="tsd-label">예제 코드</span>'+(l.code?'<pre><code>'+esc(l.code)+'</code></pre><button type="button" onclick="openTeacherCourseCode(\''+c.id+'\',\''+l.id+'\')">스튜디오에서 실행 ↗</button>':'<p class="tsd-no-code">등록된 코드 예제가 없습니다.</p>')+'</section></div><div class="tsd-lesson-actions"><button type="button" onclick="markTeacherCourseLesson(\''+c.id+'\',\''+l.id+'\','+(!done.has(l.id))+')" class="'+(done.has(l.id)?'is-done':'')+'">'+(done.has(l.id)?'완료 취소':'학습 완료로 표시')+'</button></div></article>').join('')+'</div>':'<p class="tsd-empty">아직 등록된 단원이 없습니다.</p>')+'</section>';
+      }).join(''):'<div class="tsd-empty tsd-no-course">선생님이 아직 공개한 강의가 없습니다.</div>')+
+      (ownMaterials.length?'<section class="tsd-materials"><span class="tsd-kicker">MORE TO LEARN</span><h2>추가 학습자료</h2>'+ownMaterials.map(m=>'<article><div><b>'+esc(m.title)+'</b><span>'+esc(LANGS[m.language]||m.language||'')+'</span></div><p>'+esc(m.body)+'</p>'+(m.code?'<pre><code>'+esc(m.code)+'</code></pre><button type="button" onclick="openTeacherMaterialCode(\''+m.id+'\')">스튜디오에서 실행 ↗</button>':'')+'</article>').join('')+'</section>':'');
+  };
+
 })();
