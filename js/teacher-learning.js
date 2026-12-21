@@ -86,7 +86,7 @@
       materials=[];mSnap?.forEach(d=>materials.push({id:d.id,...d.data()}));
       settings=sSnap?.exists()?sSnap.data():{};
       courses=[];cSnap?.forEach(d=>courses.push({id:d.id,...d.data()}));
-      progressByCourse={};pSnap?.forEach(d=>{const x=d.data();progressByCourse[x.courseId]=x;});
+      progressByCourse={};pSnap?.forEach(d=>{const x=d.data();if(currentUser.role==='student')progressByCourse[x.courseId]=x;});
       if(currentUser.role==='teacher')renderTeacher();else renderStudent();
     }catch(err){
       console.error('학습 교실 로드 오류:',err);
