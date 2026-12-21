@@ -27,6 +27,6 @@
     const sections=[...root.querySelectorAll('.tld-section,.tld-intro')];
     if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(!visible)return;const id='#'+visible.target.id;root.querySelectorAll('.tld-toc a,.tld-nav a').forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')===id));},{rootMargin:'-18% 0px -68% 0px'});sections.forEach(s=>observer.observe(s));}
     root.querySelectorAll('.tld-nav a,.tld-toc a').forEach(a=>a.addEventListener('click',()=>{root.classList.remove('menu-open');root.querySelectorAll('.tld-nav a').forEach(n=>n.classList.toggle('is-active',n.getAttribute('href')===a.getAttribute('href')));}));
-    renderTeacherMaterialList();
+    window.renderTeacherMaterialList?.();
   };
 })();
