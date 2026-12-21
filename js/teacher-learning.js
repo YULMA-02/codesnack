@@ -123,24 +123,18 @@
   function renderStudent(){
     const root=panel();if(!root||currentUser?.role!=='student'||!currentUser.teacherCode){if(root)root.innerHTML='';return;}
     const visible=settings.defaultVisibility||{};
-    const hidden=Object.keys(LANGS).filter(k=>visible[k]===false);
+    const enabled=Object.keys(LANGS).filter(k=>visible[k]!==false);
     const ownCourses=courses.filter(c=>c.classCode===currentUser.teacherCode&&c.published===true);
     const ownMaterials=materials.filter(m=>m.classCode===currentUser.teacherCode&&m.published===true);
-    root.innerHTML=`
-      <div class="rounded-2xl border border-sky-300/60 bg-sky-50/70 dark:bg-sky-950/20 p-4 md:p-5 space-y-4">
-        <header><p class="text-xs font-bold tracking-widest text-sky-600">YOUR LEARNING CLASSROOM</p><h2 class="text-xl font-extrabold">선생님 학습 교실</h2><p class="text-sm text-slate-600 dark:text-slate-300">선생님이 공개한 강의와 학습자료를 순서대로 학습할 수 있습니다.</p></header>
-        ${ownCourses.length?ownCourses.map(c=>{
-          const done=new Set(progressByCourse[c.id]?.completedLessonIds||[]);
-          const lessons=c.lessons||[];
-          const count=lessons.filter(l=>done.has(l.id)).length;
-          const pct=lessons.length?Math.round(count/lessons.length*100):0;
-          return '<article class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-extrabold">'+esc(c.title)+'</h3><p class="text-xs text-slate-500 mt-1">'+(c.sourceType==='builtin'?'기본 강의 확장 · '+esc(LANGS[c.baseLanguage]||''):'독립 강의')+'</p></div><b class="text-sm text-sky-600">'+pct+'% 완료</b></div><p class="text-sm text-slate-600 dark:text-slate-300">'+esc(c.description||'')+'</p><div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-sky-500" style="width:'+pct+'%"></div></div><div class="space-y-2">'+(lessons.length?lessons.map((l,i)=>'<div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3"><div class="flex items-start gap-2"><span class="text-xs text-slate-400 pt-0.5">'+String(i+1).padStart(2,'0')+'</span><div class="min-w-0 flex-1"><b class="text-sm">'+esc(l.title)+'</b><p class="text-xs text-slate-500 mt-1 whitespace-pre-wrap">'+esc(l.body)+'</p>'+(l.code?'<pre class="mt-2 overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs text-emerald-300">'+esc(l.code)+'</pre><button type="button" onclick="openTeacherCourseCode(\''+c.id+'\',\''+l.id+'\')" class="mt-2 rounded-lg bg-sky-600 px-3 py-2 text-xs font-bold text-white">스튜디오에서 실행</button>':'')+'<div class="mt-2"><button type="button" onclick="markTeacherCourseLesson(\''+c.id+'\',\''+l.id+'\','+(!done.has(l.id))+')" class="rounded-lg border px-3 py-2 text-xs '+(done.has(l.id)?'border-emerald-300 text-emerald-700':'border-sky-300 text-sky-700')+'">'+(done.has(l.id)?'✓ 학습 완료 · 완료 취소':'학습 완료로 표시')+'</button></div></div></div></div>').join(''):'<p class="text-xs text-slate-500">아직 등록된 단원이 없습니다.</p>')+'</div></article>';
-        }).join(''):'<p class="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">아직 공개된 강의 과정이 없습니다.</p>'}
-        <section class="border-t border-sky-200 dark:border-sky-900 pt-3"><h3 class="font-bold text-sm mb-2">추가 학습자료</h3>${ownMaterials.length?ownMaterials.map(m=>'<article class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 space-y-2"><div class="flex justify-between gap-2"><b class="text-sm">'+esc(m.title)+'</b><span class="text-xs text-slate-500">'+esc(LANGS[m.language]||m.language)+'</span></div><p class="text-sm whitespace-pre-wrap">'+esc(m.body)+'</p>'+(m.code?'<pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs text-emerald-300">'+esc(m.code)+'</pre><button type="button" onclick="openTeacherMaterialCode(\''+m.id+'\')" class="rounded-lg bg-sky-600 px-3 py-2 text-xs font-bold text-white">스낵 스튜디오에서 실행</button>':'')+'</article>').join(''):'<p class="text-xs text-slate-500">추가 자료가 없습니다.</p>'}</section>
-        ${hidden.length?'<p class="text-xs text-slate-500">선생님이 숨긴 기본 강의: '+hidden.map(k=>LANGS[k]).join(', ')+'</p>':''}
-      </div>`;
+    window.codesnackTeacherDefaultHidden=enabled.length===0;
+    document.getElementById('view-tutorial')?.classList.toggle('student-learning-no-default',enabled.length===0);
+    if(enabled.length&&visible[currentLang]===false&&typeof setLanguage==='function')setLanguage(enabled[0]);
+    if(window.renderStudentDocs){
+      window.renderStudentDocs(root,{LANGS,esc,courses,materials,progressByCourse,currentUser});
+    }else{
+      root.innerHTML='<p>선생님이 공개한 학습 자료가 없습니다.</p>';
+    }
     document.querySelectorAll('.lang-btn').forEach(btn=>{const k=btn.dataset.lang;const off=visible[k]===false;btn.classList.toggle('opacity-40',off);btn.title=off?'선생님이 비공개로 설정한 강의입니다.':'';btn.disabled=off;});
-    if(visible[currentLang]===false){const first=Object.keys(LANGS).find(k=>visible[k]!==false);if(first&&typeof setLanguage==='function')setLanguage(first);}
   }
 
   window.updateCourseTypeFields=()=>{const type=document.getElementById('courseSourceType')?.value;const box=document.getElementById('courseBuiltinFields');if(box)box.classList.toggle('hidden',type!=='builtin');const custom=document.getElementById('courseCustomFields');if(custom)custom.classList.toggle('hidden',type!=='custom');const title=document.getElementById('courseTitle');if(title&&type==='builtin'&&!title.value)title.value=(LANGS[document.getElementById('courseBaseLanguage')?.value]||'기본')+' 심화 학습';};
