@@ -21,7 +21,7 @@
 
   function renderTeacher(){
     const root=panel();if(!root||currentUser?.role!=='teacher')return;
-    if(window.renderTeacherDocs){root.classList.add('teacher-learning-active');window.renderTeacherDocs(root,{LANGS,esc,settings,courses,teacherProgressRows,currentUser,langOptions});return;}
+    if(window.renderTeacherDocs){document.getElementById('view-tutorial')?.classList.add('teacher-learning-active');window.renderTeacherDocs(root,{LANGS,esc,settings,courses,teacherProgressRows,currentUser,langOptions});return;}
     const toggles=Object.entries(LANGS).map(([k,v])=>'<label class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm"><span>'+v+' 기본 강의</span><input type="checkbox" '+(settings.defaultVisibility?.[k]!==false?'checked':'')+' onchange="setDefaultLessonVisibility(\''+k+'\',this.checked)"></label>').join('');
     const own=courses.filter(c=>c.teacherId===currentUser.uid);
     root.innerHTML=`
@@ -121,6 +121,7 @@
   }
 
   function renderStudent(){
+    document.getElementById('view-tutorial')?.classList.remove('teacher-learning-active');
     const root=panel();if(!root||currentUser?.role!=='student'||!currentUser.teacherCode){if(root)root.innerHTML='';return;}
     const visible=settings.defaultVisibility||{};
     const enabled=Object.keys(LANGS).filter(k=>visible[k]!==false);
