@@ -77,6 +77,8 @@
     box.innerHTML=mine.length?mine.map(m=>'<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 flex flex-wrap items-center justify-between gap-2"><div><b class="text-sm">'+esc(m.title)+'</b><p class="text-xs text-slate-500">'+(LANGS[m.language]||esc(m.language))+' · '+(m.published?'공개 중':'비공개')+'</p></div><div class="flex gap-2"><button type="button" onclick="toggleTeacherMaterial(\''+m.id+'\','+(!m.published)+')" class="rounded-lg border px-3 py-2 text-xs">'+(m.published?'비공개로 전환':'공개하기')+'</button><button type="button" onclick="deleteTeacherMaterial(\''+m.id+'\')" class="rounded-lg border border-rose-300 px-3 py-2 text-xs text-rose-600">삭제</button></div></div>').join(''):'<p class="text-sm text-slate-500">기존 방식으로 등록한 자료가 없습니다.</p>';
   }
 
+  window.renderTeacherMaterialList = renderTeacherMaterialList;
+
   async function load(){
     const uid=currentUser?.uid;if(!uid||!db())return;
     const seq=++requestNo;
