@@ -191,3 +191,61 @@
   #teacherLearningPanel.tld-shell .tld-form{padding:9px}
   #teacherLearningPanel.tld-shell .tld-form textarea{max-width:100%}
 }
+
+
+/* Integrated documentation polish: compact, calm and responsive. */
+#teacherLearningPanel.tld-shell{--tld-radius:10px;line-height:1.7}
+#teacherLearningPanel.tld-shell .tld-layout{grid-template-columns:250px minmax(0,800px) 210px;justify-content:center}
+#teacherLearningPanel.tld-shell .tld-content{max-width:800px;padding:30px 42px 64px}
+#teacherLearningPanel.tld-shell .tld-header{height:62px;padding:0 20px;gap:18px}
+#teacherLearningPanel.tld-shell .tld-brand-mark{width:30px;height:30px;border-radius:8px}
+#teacherLearningPanel.tld-shell .tld-search{height:38px;border-radius:8px}
+#teacherLearningPanel.tld-shell .tld-nav details{margin-bottom:12px;padding-bottom:12px}
+#teacherLearningPanel.tld-shell .tld-nav summary{font-size:11px;padding:8px 11px}
+#teacherLearningPanel.tld-shell .tld-nav a{min-height:36px;padding:8px 11px;border-radius:7px}
+#teacherLearningPanel.tld-shell .tld-intro{padding-bottom:20px;border-bottom:1px solid var(--tld-line)}
+#teacherLearningPanel.tld-shell .tld-intro h1{font-size:clamp(27px,3vw,34px);letter-spacing:-.045em}
+#teacherLearningPanel.tld-shell .tld-quick-grid{gap:10px;margin:22px 0 34px}
+#teacherLearningPanel.tld-shell .tld-quick-grid a{display:grid;grid-template-columns:30px minmax(0,1fr) 14px;align-items:center;gap:10px;min-height:82px;padding:13px;border-radius:10px;transition:border-color .18s,background .18s,transform .18s}
+#teacherLearningPanel.tld-shell .tld-quick-grid a:hover{background:var(--tld-alt);transform:translateY(-1px)}
+#teacherLearningPanel.tld-shell .tld-quick-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--tld-accent) 12%,transparent);color:var(--tld-accent);font-size:15px}
+#teacherLearningPanel.tld-shell .tld-quick-grid b{font-size:12px}
+#teacherLearningPanel.tld-shell .tld-quick-grid small{font-size:10px}
+#teacherLearningPanel.tld-shell .tld-quick-arrow{color:var(--tld-muted);font-size:13px}
+#teacherLearningPanel.tld-shell .tld-section{padding:25px 0;scroll-margin-top:145px}
+#teacherLearningPanel.tld-shell .tld-section-head h2{font-size:20px}
+#teacherLearningPanel.tld-shell .tld-section-head p:not(.tld-eyebrow){font-size:12px;line-height:1.65}
+#teacherLearningPanel.tld-shell .tld-toc{top:134px;max-height:calc(100dvh - 150px);padding:22px 14px;gap:10px}
+#teacherLearningPanel.tld-shell .tld-toc a{position:relative;padding:4px 0 4px 13px;border-left:1px solid var(--tld-line);line-height:1.5;transition:color .15s,border-color .15s}
+#teacherLearningPanel.tld-shell .tld-toc a.is-active{border-left:2px solid var(--tld-accent);padding-left:12px;color:var(--tld-accent);font-weight:700}
+#teacherLearningPanel.tld-shell .tld-toc a[hidden],#teacherLearningPanel.tld-shell .tld-nav a[hidden]{display:none}
+#teacherLearningPanel.tld-shell .tld-callout{line-height:1.7;border-radius:9px}
+#teacherLearningPanel.tld-shell .tld-code-card{border-radius:9px}
+#teacherLearningPanel.tld-shell .tld-course-card,#teacherLearningPanel.tld-shell .tld-form,#teacherLearningPanel.tld-shell .tld-setting{border-radius:9px}
+#teacherLearningPanel.tld-shell .tld-theme{display:grid;place-items:center;font-size:16px}
+#teacherLearningPanel.tld-shell .tld-mobile-menu{width:auto;padding:0 11px;gap:7px;font-size:11px;cursor:pointer;margin-bottom:14px}
+#teacherLearningPanel.tld-shell .tld-sidebar-note{font-size:10px}
+#teacherLearningPanel.tld-shell .tld-form{max-width:620px}
+#teacherLearningPanel.tld-shell .tld-form input:not([type=checkbox]):focus,#teacherLearningPanel.tld-shell .tld-form textarea:focus,#teacherLearningPanel.tld-shell .tld-form select:focus,#teacherLearningPanel.tld-shell .tld-search:focus-within{border-color:var(--tld-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--tld-accent) 12%,transparent)}
+#teacherLearningPanel.tld-shell .tld-primary-button,#teacherLearningPanel.tld-shell .tld-secondary-button,#teacherLearningPanel.tld-shell .tld-course-actions button,#teacherLearningPanel.tld-shell .tld-copy-code{cursor:pointer;transition:filter .15s,border-color .15s}
+#teacherLearningPanel.tld-shell button:focus-visible,#teacherLearningPanel.tld-shell a:focus-visible,#teacherLearningPanel.tld-shell summary:focus-visible{outline:2px solid var(--tld-accent);outline-offset:3px}
+@media(max-width:1279px){#teacherLearningPanel.tld-shell .tld-layout{grid-template-columns:250px minmax(0,800px)}#teacherLearningPanel.tld-shell .tld-toc{display:none}}
+@media(max-width:1023px){
+ #teacherLearningPanel.tld-shell .tld-layout{display:block}
+ #teacherLearningPanel.tld-shell .tld-sidebar{position:fixed;z-index:80;top:134px;bottom:0;left:0;width:250px;height:calc(100dvh - 134px);transform:translateX(-105%);transition:transform .22s ease;box-shadow:14px 0 36px #0002}
+ #teacherLearningPanel.tld-shell.menu-open:after{content:"";position:fixed;z-index:70;inset:134px 0 0;background:#1118}
+ #teacherLearningPanel.tld-shell.menu-open .tld-sidebar{transform:translateX(0)}
+ #teacherLearningPanel.tld-shell .tld-content{max-width:800px;margin:auto;padding:25px 26px 55px}
+}
+@media(max-width:620px){
+ #teacherLearningPanel.tld-shell .tld-header{height:56px;padding:0 10px;gap:8px}
+ #teacherLearningPanel.tld-shell .tld-brand{gap:6px}
+ #teacherLearningPanel.tld-shell .tld-brand b{font-size:13px}
+ #teacherLearningPanel.tld-shell .tld-search{height:34px;padding:0 8px}
+ #teacherLearningPanel.tld-shell .tld-content{padding:18px 14px 42px}
+ #teacherLearningPanel.tld-shell .tld-quick-grid{grid-template-columns:1fr;gap:8px;margin:18px 0 25px}
+ #teacherLearningPanel.tld-shell .tld-quick-grid a{min-height:68px}
+ #teacherLearningPanel.tld-shell .tld-intro{align-items:flex-start;flex-direction:column;gap:8px}
+ #teacherLearningPanel.tld-shell .tld-form-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#teacherLearningPanel.tld-shell *{scroll-behavior:auto!important;transition:none!important}}
