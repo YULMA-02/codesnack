@@ -81,11 +81,27 @@
     const seq=++requestNo;
     try{
       const code=currentUser.role==='teacher'?currentUser.classCode:currentUser.teacherCode;
+      if(!code){
+        materials=[];courses=[];settings={};progressByCourse={};teacherProgressRows=[];
+        if(currentUser.role==='teacher')renderTeacher();else renderStudent();
+        return;
+      }
+      // Firestore Rules는 쿼리 결과를 사후 필터링하지 않습니다.
+      // 조회 조건 자체에 소유자/공개 범위를 포함합니다.
+      const materialQuery=currentUser.role==='teacher'
+        ?window.query(col('learningMaterials'),window.where('teacherId','==',uid),window.where('classCode','==',code))
+        :window.query(col('learningMaterials'),window.where('classCode','==',code),window.where('published','==',true));
+      const courseQuery=currentUser.role==='teacher'
+        ?window.query(col('learningCourses'),window.where('teacherId','==',uid),window.where('classCode','==',code))
+        :window.query(col('learningCourses'),window.where('classCode','==',code),window.where('published','==',true));
+      const progressQuery=currentUser.role==='teacher'
+        ?window.query(col('learningCourseProgress'),window.where('teacherId','==',uid),window.where('classCode','==',code))
+        :window.query(col('learningCourseProgress'),window.where('studentId','==',uid));
       const [mSnap,sSnap,cSnap,pSnap]=await Promise.all([
-        window.getDocs(window.query(col('learningMaterials'),window.where('classCode','==',code))),
-        code?window.getDoc(doc('learningSettings',code)):Promise.resolve(null),
-        code?window.getDocs(window.query(col('learningCourses'),window.where('classCode','==',code))):Promise.resolve(null),
-        currentUser.role==='student'?window.getDocs(window.query(col('learningCourseProgress'),window.where('studentId','==',uid))):Promise.resolve(null)
+        window.getDocs(materialQuery),
+        window.getDoc(doc('learningSettings',code)),
+        window.getDocs(courseQuery),
+        window.getDocs(progressQuery)
       ]);
       if(seq!==requestNo)return;
       materials=[];mSnap?.forEach(d=>materials.push({id:d.id,...d.data()}));
@@ -95,7 +111,9 @@
       if(currentUser.role==='teacher')renderTeacher();else renderStudent();
     }catch(err){
       console.error('학습 교실 로드 오류:',err);
-      const root=panel();if(root)root.innerHTML='<p class="rounded-xl border border-rose-300 p-4 text-sm text-rose-600">학습 과정을 불러오지 못했습니다. Firestore 권한과 인덱스 설정을 확인해 주세요.</p>';
+      const root=panel();
+      const detail=err?.code==='permission-denied'?'Firestore 보안 규칙에서 읽기가 거부되었습니다.':err?.code==='failed-precondition'?'Firestore 복합 인덱스가 필요합니다.':err?.message||'알 수 없는 오류';
+      if(root)root.innerHTML='<div class="rounded-xl border border-rose-300 p-4 text-sm text-rose-700"><b>학습 과정을 불러오지 못했습니다.</b><p class="mt-1">오류 코드: '+esc(err?.code||'unknown')+'</p><p class="mt-1">'+esc(detail)+'</p><p class="mt-2 text-xs">개발자 도구(F12) 콘솔에도 상세 오류가 기록됩니다.</p></div>';
     }
   }
 
