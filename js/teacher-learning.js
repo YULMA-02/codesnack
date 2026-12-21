@@ -125,13 +125,10 @@
   function renderStudent(){
     document.getElementById('view-tutorial')?.classList.remove('teacher-learning-active');
     const root=panel();if(!root||currentUser?.role!=='student'||!currentUser.teacherCode){if(root)root.innerHTML='';return;}
-    const visible=settings.defaultVisibility||{};
-    const enabled=Object.keys(LANGS).filter(k=>visible[k]!==false);
     const ownCourses=courses.filter(c=>c.classCode===currentUser.teacherCode&&c.published===true);
     const ownMaterials=materials.filter(m=>m.classCode===currentUser.teacherCode&&m.published===true);
-    window.codesnackTeacherDefaultHidden=settings.showBuiltinTutorials===false||enabled.length===0;
-    document.getElementById('view-tutorial')?.classList.toggle('student-learning-no-default',enabled.length===0);
-    if(enabled.length&&visible[currentLang]===false&&typeof setLanguage==='function')setLanguage(enabled[0]);
+    window.codesnackTeacherDefaultHidden=settings.showBuiltinTutorials===false;
+    document.getElementById('view-tutorial')?.classList.toggle('student-learning-no-default',settings.showBuiltinTutorials===false);
     if(window.renderStudentDocs){
       window.renderStudentDocs(root,{LANGS,esc,courses,materials,progressByCourse,currentUser});
     }else{
@@ -147,7 +144,7 @@
       root.className='tld-student-shell';
       root.innerHTML='<header class="dnd-header"><span class="dnd-kicker">CODESNACK / UI DESIGN CHEATSHEET</span><h1>좋은 UI를 만드는<br>DO / DON\'T 가이드</h1><p>더 명확하고 일관된 화면을 만들기 위한 여섯 가지 기본 규칙입니다.</p></header><div class="dnd-grid">'+fallbackRules.map(r=>'<article class="dnd-card"><div class="dnd-card-title"><span>'+r[0]+'</span><h2>'+r[1]+'</h2></div><div class="dnd-compare"><section class="dnd-example dnd-dont"><div class="dnd-example-label"><b>×</b> DON\'T</div><div class="dnd-low-contrast">'+esc(r[2])+'</div><p>피해야 할 UI 표현입니다.</p></section><section class="dnd-example dnd-do"><div class="dnd-example-label"><b>✓</b> DO</div><div class="dnd-high-contrast">'+esc(r[3])+'</div><p>'+esc(r[4])+'</p></section></div><footer class="dnd-caption"><span>'+esc(r[1])+'</span></footer></article>').join('')+'</div><section class="dnd-learning"><div class="dnd-section-head"><span class="dnd-kicker">YOUR CLASSROOM</span><h2>선생님이 공개한 강의</h2></div>'+(courses.some(c=>c.classCode===currentUser.teacherCode&&c.published===true)?courses.filter(c=>c.classCode===currentUser.teacherCode&&c.published===true).map(c=>'<article class="dnd-course"><h3>'+esc(c.title)+'</h3><p>'+esc(c.description||'선생님이 등록한 학습 과정입니다.')+'</p></article>').join(''):'<p class="dnd-empty">아직 공개된 강의가 없습니다.</p>')+'</section>';
     }
-    document.querySelectorAll('.lang-btn').forEach(btn=>{const k=btn.dataset.lang;const off=visible[k]===false;btn.classList.toggle('opacity-40',off);btn.title=off?'선생님이 비공개로 설정한 강의입니다.':'';btn.disabled=off;});
+    document.querySelectorAll('.lang-btn').forEach(btn=>{btn.disabled=false;btn.classList.remove('opacity-40');btn.title='';});
   }
 
   window.updateCourseTypeFields=()=>{const type=document.getElementById('courseSourceType')?.value;const box=document.getElementById('courseBuiltinFields');if(box)box.classList.toggle('hidden',type!=='builtin');const custom=document.getElementById('courseCustomFields');if(custom)custom.classList.toggle('hidden',type!=='custom');const title=document.getElementById('courseTitle');if(title&&type==='builtin'&&!title.value)title.value=(LANGS[document.getElementById('courseBaseLanguage')?.value]||'기본')+' 심화 학습';};
