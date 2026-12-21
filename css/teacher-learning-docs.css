@@ -18,10 +18,8 @@
 @media(max-width:620px){.tld-header{padding:0 12px;gap:10px}.tld-brand b{font-size:14px}.tld-version{display:none}.tld-search{margin:0}.tld-search kbd{display:none}.tld-content{padding:20px 15px 45px}.tld-intro{align-items:start;flex-direction:column;gap:7px}.tld-quick-grid{grid-template-columns:1fr}.tld-form-grid,.tld-settings-grid{grid-template-columns:1fr}.tld-section-head{align-items:start;flex-direction:column}}
 
 /* Full-viewport teacher mode */
-body:has(#view-tutorial.teacher-learning-active:not(.hidden)) .cs-header,body:has(#view-tutorial.teacher-learning-active:not(.hidden)) #langRibbon{display:none!important}
-body:has(#view-tutorial.teacher-learning-active:not(.hidden)) main.cs-main{max-width:none;width:100%;padding:0;margin:0;flex:1}
-body:has(#view-tutorial.teacher-learning-active:not(.hidden)) #view-tutorial{margin:0;padding:0}
-#teacherLearningPanel.tld-shell{min-height:100dvh;border:0;border-radius:0}
+/* Keep the global CodeSnack header, language bar and page spacing for every account.
+   Teacher tools are rendered only inside the existing learning-page panel. */
 .tld-header{top:0}.tld-layout{min-height:calc(100dvh - 60px)}.tld-sidebar{top:60px;height:calc(100dvh - 60px)}.tld-toc{top:60px}
 @media(max-width:1023px){.tld-sidebar{top:60px}.tld-header{top:0}}
 
