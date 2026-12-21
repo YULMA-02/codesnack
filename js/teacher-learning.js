@@ -77,7 +77,7 @@
     try{
       const code=currentUser.role==='teacher'?currentUser.classCode:currentUser.teacherCode;
       const [mSnap,sSnap,cSnap,pSnap]=await Promise.all([
-        window.getDocs(col('learningMaterials')),
+        window.getDocs(window.query(col('learningMaterials'),window.where('classCode','==',code))),
         code?window.getDoc(doc('learningSettings',code)):Promise.resolve(null),
         code?window.getDocs(window.query(col('learningCourses'),window.where('classCode','==',code))):Promise.resolve(null),
         currentUser.role==='student'?window.getDocs(window.query(col('learningCourseProgress'),window.where('studentId','==',uid))):Promise.resolve(null)
