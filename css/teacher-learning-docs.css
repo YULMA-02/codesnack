@@ -142,3 +142,33 @@
 #teacherLearningPanel.tld-shell .tld-nav summary:after{content:"⌄";float:right}
 #teacherLearningPanel.tld-shell .tld-nav details:not([open]) summary:after{content:"›"}
 #teacherLearningPanel.tld-shell .tld-nav details>a{margin-left:5px}
+
+
+/* Compact teacher workspace: reduce empty space and control form line length. */
+#teacherLearningPanel.tld-shell .tld-layout{grid-template-columns:238px minmax(0,680px) 190px;justify-content:center}
+#teacherLearningPanel.tld-shell .tld-content{max-width:680px;padding:24px 30px 48px}
+#teacherLearningPanel.tld-shell .tld-breadcrumb{margin-bottom:16px}
+#teacherLearningPanel.tld-shell .tld-intro{margin-bottom:17px}
+#teacherLearningPanel.tld-shell .tld-intro h1{font-size:27px}
+#teacherLearningPanel.tld-shell .tld-quick-grid{margin-bottom:25px;gap:8px}
+#teacherLearningPanel.tld-shell .tld-quick-grid a{min-height:76px;padding:11px}
+#teacherLearningPanel.tld-shell .tld-section{padding:20px 0;scroll-margin-top:145px}
+#teacherLearningPanel.tld-shell .tld-section-head{margin-bottom:12px}
+#teacherLearningPanel.tld-shell .tld-section-head h2{font-size:18px}
+#teacherLearningPanel.tld-shell .tld-course-list{max-width:640px;gap:8px}
+#teacherLearningPanel.tld-shell .tld-course-card{padding:12px}
+#teacherLearningPanel.tld-shell .tld-form{max-width:610px;padding:14px;gap:10px}
+#teacherLearningPanel.tld-shell .tld-form-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+#teacherLearningPanel.tld-shell .tld-form label{max-width:100%;min-width:0}
+#teacherLearningPanel.tld-shell .tld-form input:not([type=checkbox]),#teacherLearningPanel.tld-shell .tld-form textarea,#teacherLearningPanel.tld-shell .tld-form select{box-sizing:border-box;width:100%;max-width:100%}
+#teacherLearningPanel.tld-shell .tld-form textarea{min-height:76px;max-height:220px}
+#teacherLearningPanel.tld-shell .tld-add-lesson{margin-top:9px}
+#teacherLearningPanel.tld-shell .tld-progress-list{max-width:610px}
+#teacherLearningPanel.tld-shell .tld-setting{max-width:610px}
+#teacherLearningPanel.tld-shell .tld-code-card{max-width:610px}
+#teacherLearningPanel.tld-shell .tld-toc{padding:25px 13px;gap:8px}
+#teacherLearningPanel.tld-shell .tld-sidebar{padding:20px 13px}
+#teacherLearningPanel.tld-shell .tld-sidebar-note{margin-top:20px;padding:10px}
+@media(max-width:1279px){#teacherLearningPanel.tld-shell .tld-layout{grid-template-columns:238px minmax(0,680px)}}
+@media(max-width:1023px){#teacherLearningPanel.tld-shell .tld-content{max-width:680px;padding:22px 22px 48px}}
+@media(max-width:620px){#teacherLearningPanel.tld-shell .tld-content{padding:18px 14px 40px}#teacherLearningPanel.tld-shell .tld-form-grid{grid-template-columns:1fr}#teacherLearningPanel.tld-shell .tld-form{padding:12px}#teacherLearningPanel.tld-shell .tld-quick-grid{margin-bottom:18px}}
