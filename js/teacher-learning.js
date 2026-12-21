@@ -22,15 +22,15 @@
   function renderTeacher(){
     const root=panel();if(!root||currentUser?.role!=='teacher')return;
     document.getElementById('view-tutorial')?.classList.remove('teacher-learning-active');
+    if(window.renderTeacherDocs){window.renderTeacherDocs(root,{LANGS,esc,settings,courses,teacherProgressRows,currentUser,langOptions});return;}
     root.className='my-5 space-y-4';
 
-    const toggles=Object.entries(LANGS).map(([k,v])=>'<label class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm"><span>'+v+' 기본 강의</span><input type="checkbox" '+(settings.defaultVisibility?.[k]!==false?'checked':'')+' onchange="setDefaultLessonVisibility(\''+k+'\',this.checked)"></label>').join('');
     const own=courses.filter(c=>c.teacherId===currentUser.uid);
     root.innerHTML=`
       <div class="rounded-2xl border border-violet-300/60 bg-violet-50/70 dark:bg-violet-950/20 p-4 md:p-5 space-y-4">
         <header><p class="text-xs font-bold tracking-widest text-violet-600">TEACHER LEARNING STUDIO</p><h2 class="text-xl font-extrabold">수업 및 학습 콘텐츠 관리</h2><p class="text-sm text-slate-600 dark:text-slate-300 mt-1">기본 강의를 확장하거나 독립적인 수업 과정을 직접 제작할 수 있습니다.</p></header>
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
-          <section class="rounded-xl border border-violet-200 dark:border-violet-900 bg-white/60 dark:bg-slate-900/40 p-3 space-y-2"><h3 class="font-bold text-sm">기본 강의 공개 설정</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${toggles}</div></section>
+          <section class="rounded-xl border border-violet-200 dark:border-violet-900 bg-white/60 dark:bg-slate-900/40 p-3 space-y-2"><h3 class="font-bold text-sm">기본 튜토리얼 표시 설정</h3><label class="flex items-center justify-between gap-3 rounded-xl border border-violet-200 dark:border-violet-900 bg-white/70 dark:bg-slate-900/50 p-3 text-sm"><span><b class="block">학생에게 기본 튜토리얼 표시</b><small class="block text-xs text-slate-500 mt-1">기본 튜토리얼 전체를 한 번에 표시하거나 숨깁니다.</small></span><input type="checkbox" '+(settings.showBuiltinTutorials!==false?'checked':'')+' onchange="setDefaultTutorialVisibility(this.checked)"></label></section>
           <form onsubmit="createTeacherCourse(event)" class="rounded-xl border border-violet-200 dark:border-violet-900 bg-white/60 dark:bg-slate-900/40 p-3 space-y-2">
             <h3 class="font-bold text-sm">새 강의 과정 만들기</h3>
             <select id="courseSourceType" class="${field}" onchange="updateCourseTypeFields()"><option value="builtin">기존 기본 강의 확장</option><option value="custom">독립 강의 새로 제작</option></select>
